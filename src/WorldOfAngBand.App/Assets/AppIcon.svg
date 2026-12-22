@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- AVAWorldOfAngBand's icon: a stone archway and its stair going down into the firelit deep, on the dark panel
+       the AVA apps share. The source of AppIcon.ico, AppIcon.png and AppIcon.icns: run make-icons.sh after changing it.
+       AppIcon-small.svg is the same picture with fewer lines, for 24 px and under. -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24283b"/>
+      <stop offset="1" stop-color="#16161e"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#565f89"/>
+      <stop offset="0.45" stop-color="#a9b1d6"/>
+      <stop offset="1" stop-color="#414868"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="1" r="0.9">
+      <stop offset="0" stop-color="#ff9e64" stop-opacity="0.9"/>
+      <stop offset="0.55" stop-color="#7a3b1e" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#0b0c12" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#panel)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#e0af68" stroke-opacity="0.55" stroke-width="5"/>
+
+  <!-- the archway -->
+  <path d="M46 222 V122 A82 82 0 0 1 210 122 V222 Z" fill="url(#stone)"/>
+  <g fill="none" stroke="#1a1b26" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round">
+    <path d="M128 40 V68 M70 64 L88 84 M186 64 L168 84 M46 122 H76 M180 122 H210 M46 172 H76 M180 172 H210"/>
+  </g>
+  <!-- the dark way down, lit from below -->
+  <path d="M76 222 V126 A52 52 0 0 1 180 126 V222 Z" fill="#0b0c12"/>
+  <path d="M76 222 V126 A52 52 0 0 1 180 126 V222 Z" fill="url(#glow)"/>
+  <!-- the stair, each step narrower and dimmer as it goes down -->
+  <rect x="76" y="204" width="104" height="18" fill="#e0af68"/>
+  <rect x="88" y="184" width="80" height="14" fill="#d08a4e"/>
+  <rect x="100" y="168" width="56" height="11" fill="#a35f33"/>
+  <rect x="110" y="155" width="36" height="8" fill="#6e3d22"/>
+  <!-- the ground in front of the arch -->
+  <rect x="34" y="220" width="188" height="10" rx="5" fill="#414868"/>
+</svg>

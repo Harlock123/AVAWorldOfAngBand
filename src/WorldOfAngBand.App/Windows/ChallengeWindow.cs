@@ -17,6 +17,7 @@ public sealed class ChallengeWindow : Window
 {
     public ChallengeWindow(ContentDatabase content, ChallengeBoard board, string name, DateOnly day, Action<ulong, Birth> begin)
     {
+        Icon = AppIcon.Window;
         Title = "Challenges";
         Width = 620;
         SizeToContent = SizeToContent.Height;

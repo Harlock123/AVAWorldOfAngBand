@@ -11,6 +11,7 @@ public sealed class StoryWindow : Window
 {
     public StoryWindow(StoryChoiceEvent story, Func<GameCommand, bool> perform)
     {
+        Icon = AppIcon.Window;
         Title = story.Title;
         Width = 560;
         SizeToContent = SizeToContent.Height;

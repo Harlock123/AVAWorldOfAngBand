@@ -24,6 +24,7 @@ public sealed class LevelUpWindow : Window
 
     public LevelUpWindow(DungeonSession session, Func<GameCommand, bool> perform)
     {
+        Icon = AppIcon.Window;
         _session = session;
         _perform = perform;
         Title = "A new level";

@@ -13,6 +13,7 @@ public sealed class ReadingWindow : Window
 {
     public ReadingWindow(string title, IReadOnlyList<(string Heading, string Where, string Text)> pages)
     {
+        Icon = AppIcon.Window;
         Title = title;
         Width = 600;
         SizeToContent = SizeToContent.Height;

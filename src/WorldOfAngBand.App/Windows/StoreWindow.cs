@@ -29,6 +29,7 @@ public sealed class StoreWindow : Window
 
     public StoreWindow(DungeonSession session, Store store, object gate)
     {
+        Icon = AppIcon.Window;
         _session = session;
         _store = store;
         _gate = gate;

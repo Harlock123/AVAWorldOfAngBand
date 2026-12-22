@@ -12,6 +12,7 @@ public sealed class RiftWindow : Window
 {
     public RiftWindow(RiftEvent rift, Func<GameCommand, bool> perform)
     {
+        Icon = AppIcon.Window;
         Rift = rift;
         Title = "Lantern Rift";
         Width = 420;

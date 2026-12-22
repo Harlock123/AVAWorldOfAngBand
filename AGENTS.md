@@ -156,9 +156,26 @@ The code is **copied** from the two parent games, not linked, so neither has to 
   source and licence, and on a listed file the pack never plays.
 - **Tests never write the player's files.** A test that changes settings sets `MainWindow.SettingsPath` (and the
   graveyard and challenge board paths) to a temporary folder first.
+- **The icon** is drawn in `src/WorldOfAngBand.App/Assets/AppIcon.svg` (a stone archway and its stair going down into
+  the firelit deep) and `AppIcon-small.svg` (on a pixel grid for 16 to 24 px). `Assets/make-icons.sh` renders them into
+  `AppIcon.ico` (the .exe's `ApplicationIcon`, and every window's icon), `AppIcon.png` and `AppIcon.icns`; commit what
+  it writes. A new window sets `Icon = AppIcon.Window` in its constructor. On macOS the build (`build.yml`, on a
+  `macos-15` runner; the rest on Linux) puts the program in `AVAWorldOfAngBand.app` with `AppIcon.icns` and
+  `packaging/macos/Info.plist`, then `codesign --force --sign -` seals the whole bundle ad hoc and
+  `codesign --verify --deep --strict` checks it; the arm64 build must start there (`--version`). There's no developer
+  ID or notarization, so users click **Open Anyway** in System Settings › Privacy & Security the first time (fallback:
+  `xattr -dr com.apple.quarantine AVAWorldOfAngBand.app`; the README and `packaging/release-install.md` say so). On
+  Linux, `install-desktop` (`Services/DesktopEntry`, run by `Program` before Avalonia starts) writes
+  `~/.local/share/applications/avaworldofangband.desktop` and the PNG; its `StartupWMClass` is the window's X11 class,
+  the assembly name `AVAWorldOfAngBand`.
+- **One self-extracting file.** Publish with both `IncludeNativeLibrariesForSelfExtract` and
+  `IncludeAllContentForSelfExtract`: the second makes `AppContext.BaseDirectory` the folder it unpacks to, where
+  Silk.NET looks for OpenAL and the game for `tilesets/` and `audio/`. CI checks with `tools/check_single_file.py`.
 
 ## CI and releases
 
-`.github/workflows/build.yml` builds and tests every push, then publishes self-contained single-file builds for
-win-x64/x86/arm64, linux-x64/arm64/arm and osx-x64/arm64. A push to `main` refreshes the rolling `latest`
-pre-release; a `v*` tag makes a proper release. The release step only runs on `main`.
+`.github/workflows/build.yml` builds (warnings as errors) and tests every push, then publishes self-contained
+single-file builds for win-x64/x86/arm64, linux-x64/arm64/arm and osx-x64/arm64 (the macOS ones as a signed `.app` on a
+`macos-15` runner). A push to `main` refreshes the rolling `latest` pre-release; a `v*` tag makes a proper release,
+its notes starting with `packaging/release-install.md`. The release step only runs on `main` and tags. The version is
+`<Version>` in `src/WorldOfAngBand.App/WorldOfAngBand.App.csproj`: raise it, then tag `v<Version>`.

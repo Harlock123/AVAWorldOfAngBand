@@ -24,6 +24,7 @@ public sealed class SoundWindow : Window
 
     public SoundWindow(SoundDirector sound, AppSettings settings, string? settingsPath = null)
     {
+        Icon = AppIcon.Window;
         _sound = sound;
         _settings = settings;
         _settingsPath = settingsPath;

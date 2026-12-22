@@ -13,6 +13,7 @@ public sealed class ShrineWindow : Window
 {
     public ShrineWindow(ShrineEvent shrine, Func<GameCommand, bool> perform)
     {
+        Icon = AppIcon.Window;
         Shrine = shrine;
         Title = shrine.Name;
         Width = 520;

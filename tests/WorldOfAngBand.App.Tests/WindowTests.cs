@@ -112,6 +112,14 @@ public class WindowTests
     }
 
     [AvaloniaFact]
+    public void The_window_has_the_game_icon()
+    {
+        var window = Open();
+        Assert.Same(AppIcon.Window, window.Icon);
+        window.Close();
+    }
+
+    [AvaloniaFact]
     public void The_town_is_drawn_round_the_hero()
     {
         var window = Open();

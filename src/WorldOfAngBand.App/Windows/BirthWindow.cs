@@ -38,6 +38,7 @@ public sealed class BirthWindow : Window
 
     public BirthWindow(ContentDatabase content, IReadOnlyList<LegacyHero> legacy, Birth? last = null)
     {
+        Icon = AppIcon.Window;
         _content = content;
         _legacy = legacy;
         Title = "A new Lantern-sworn";

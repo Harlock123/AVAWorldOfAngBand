@@ -25,6 +25,7 @@ public sealed class InventoryWindow : Window
 
     public InventoryWindow(DungeonSession session, Func<GameCommand, bool> perform)
     {
+        Icon = AppIcon.Window;
         _session = session;
         _do = perform;
         Title = "Pack";

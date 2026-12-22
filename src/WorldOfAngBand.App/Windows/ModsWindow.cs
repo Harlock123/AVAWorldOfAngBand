@@ -24,6 +24,7 @@ public sealed class ModsWindow : Window
 
     public ModsWindow(string root, AppSettings settings, IReadOnlyList<ModLoadResult> loaded, string? settingsPath = null)
     {
+        Icon = AppIcon.Window;
         _root = root;
         _settings = settings;
         _settingsPath = settingsPath;

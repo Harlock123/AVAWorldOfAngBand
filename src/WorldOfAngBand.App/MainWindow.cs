@@ -36,6 +36,7 @@ public sealed class MainWindow : Window
 
     public MainWindow(DungeonSession session, Graveyard? graveyard = null)
     {
+        Icon = AppIcon.Window;
         Title = "AVAWorldOfAngBand";
         Width = 1280;
         Height = 800;

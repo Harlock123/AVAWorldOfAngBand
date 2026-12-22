@@ -334,8 +334,24 @@ classic views up is north, as in Angband.
 ## Download
 
 Builds for Windows (x64, x86, ARM64), macOS (Intel and Apple Silicon) and Linux (x64, ARM64 and 32-bit ARM) are on the
-[releases page](../../releases): `latest` is the newest build of `main`. Unzip or untar it and run `AVAWorldOfAngBand`
-(`AVAWorldOfAngBand.exe` on Windows). Each is a single self-contained file.
+[releases page](../../releases): a `v*` release is a finished version, `latest` the newest build of `main`. Each is a
+single self-contained file (no .NET to install), with the game's icon.
+
+- **Windows** (`win-x64`, `win-arm64`, `win-x86`): unzip and run `AVAWorldOfAngBand.exe`.
+- **macOS** (`osx-arm64` for Apple silicon, `osx-x64` for Intel): untar and open `AVAWorldOfAngBand.app` (drag it to
+  Applications if you like). It isn't signed with an Apple developer ID, so the first time macOS won't open it: choose
+  **Done**, then open **System Settings › Privacy & Security**, scroll down to the note about AVAWorldOfAngBand and click
+  **Open Anyway** (and **Open Anyway** again, with your password). After that it opens like any other app. If macOS
+  says instead that it "is damaged and can't be opened", it isn't: in Terminal, in the folder the app is in, clear the
+  download mark once, then open it:
+  ```bash
+  xattr -dr com.apple.quarantine AVAWorldOfAngBand.app
+  ```
+- **Linux** (`linux-x64`, `linux-arm64`, `linux-arm`): untar and run `./AVAWorldOfAngBand`. To put it in the app launcher
+  with its icon, run `./AVAWorldOfAngBand install-desktop` once (`uninstall-desktop` takes it out; run it again if you
+  move the program).
+
+`AVAWorldOfAngBand --version` prints the version.
 
 ## Building
 

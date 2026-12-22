@@ -14,6 +14,7 @@ public sealed class QuitWindow : Window
 {
     public QuitWindow(bool heroAlive, Action quit)
     {
+        Icon = AppIcon.Window;
         Title = "Leave the game?";
         Width = 420;
         SizeToContent = SizeToContent.Height;
